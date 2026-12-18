@@ -353,28 +353,60 @@ export function EnvelopeOpener({ onStartMusic, onOpened }) {
         </p>
       </motion.div>
 
-      {/* Bottom Pulsing Hint */}
+      {/* Bottom Glowing Up-Arrow Indicator (points up to open the card) */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={
           stage !== "idle"
             ? { opacity: 0, y: 12 }
-            : prefersReduced
-              ? { opacity: 0.95 }
-              : { opacity: [0.65, 1, 0.65], y: [0, -3, 0] }
+            : { opacity: 1, y: 0 }
         }
-        transition={
-          stage !== "idle"
-            ? { duration: 0.3 }
-            : prefersReduced
-              ? { duration: 0 }
-              : { duration: 2.4, repeat: Infinity, ease: "easeInOut" }
-        }
-        className="pointer-events-none absolute inset-x-0 bottom-[7dvh] z-25 flex flex-col items-center px-6 text-center"
+        transition={{ duration: 0.35 }}
+        className="absolute inset-x-0 bottom-[6dvh] z-25 flex flex-col items-center justify-center"
       >
-        <p className="rounded-full border border-gold/45 bg-burgundy/75 px-5 py-2 font-body text-sm tracking-wide text-ivory shadow-lg backdrop-blur-xs">
-          {envelope.instruction}
-        </p>
+        <motion.button
+          type="button"
+          onClick={handleOpen}
+          aria-label={envelope.sealAriaLabel}
+          animate={
+            prefersReduced
+              ? { opacity: 0.9 }
+              : {
+                  opacity: [0.35, 1, 0.35],
+                  y: [4, -5, 4],
+                  scale: [0.95, 1.08, 0.95],
+                }
+          }
+          transition={
+            prefersReduced
+              ? { duration: 0 }
+              : { duration: 1.9, repeat: Infinity, ease: "easeInOut" }
+          }
+          className="relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        >
+          {/* Warm golden on/off glow behind the arrow */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-2 rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(242,162,12,0.55) 0%, rgba(201,162,75,0.2) 50%, transparent 72%)",
+            }}
+          />
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 28 28"
+            className="relative z-10 h-8 w-8 text-gold-light drop-shadow-[0_0_12px_rgba(242,162,12,0.9)]"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M6 19 L14 11 L22 19" />
+            <path d="M8.5 12.5 L14 7 L19.5 12.5" opacity="0.72" />
+          </svg>
+        </motion.button>
       </motion.div>
     </motion.div>
   );
