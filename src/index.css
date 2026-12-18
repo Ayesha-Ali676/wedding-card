@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Wedding Palette (Cream, Blush, Burgundy & Antique Gold) */
+  --color-cream: #FAF4EC;
+  --color-blush-soft: #F6E6E0;
+  --color-burgundy: #4A0E1C;
+  --color-maroon: #6B1426;
+  --color-gold: #C9A24B;
+  --color-gold-light: #E8D292;
+  --color-gold-dark: #9B7728;
+  --color-ivory: #F6F0E4;
+  --color-ivory-deep: #ECE2CE;
+  --color-sage: #7C8560;
+  --color-emerald: #0F5B45;
+  --color-marigold: #F2A20C;
+  --color-blush: #E9C4BC;
+
+  /* Typography */
+  --font-script: "Great Vibes", cursive;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+  --font-arabic: "Amiri", "Traditional Arabic", serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: #4A0E1C;
+    color: #4A0E1C;
+    font-family: var(--font-body);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Respect prefers-reduced-motion globally */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Safe-area padding for full-screen stage */
+.safe-stage-pad {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+/* Soft watercolor cream & blush paper surface */
+.watercolor-surface {
+  background-color: #FAF4EC;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 15% 15%, rgba(233, 196, 188, 0.32) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 50% at 88% 85%, rgba(233, 196, 188, 0.35) 0%, transparent 60%),
+    radial-gradient(circle at 50% 45%, rgba(255, 253, 249, 0.72) 0%, rgba(246, 240, 228, 0.45) 100%);
+}
+
+/* Subtle organic parchment surface texture */
+.paper-surface {
+  background-color: #F6F0E4;
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(201, 162, 75, 0.11) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 88%, rgba(233, 196, 188, 0.18) 0%, transparent 50%);
+}
+
+/* Clean custom subtle scrollbar inside cards if a tiny phone needs internal scroll */
+.card-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 162, 75, 0.45) transparent;
+}
+.card-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.card-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(201, 162, 75, 0.45);
+  border-radius: 9999px;
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.animate-sway {
+  animation: gentleSway 5.5s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform;
+}
