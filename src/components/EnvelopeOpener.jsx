@@ -269,43 +269,130 @@ export function EnvelopeOpener({ onStartMusic, onOpened }) {
         </div>
       </motion.div>
 
-      {/* Center Interactive Gold Wax Seal Button at the Mughal-Arch Apex */}
-      <div className="absolute left-1/2 top-[53dvh] z-30 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
+      {/* Center Interactive Gold Wax Seal Button with Left & Right Blinking Arrows */}
+      <div className="absolute left-1/2 top-[53dvh] z-30 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-4 sm:gap-6">
+        {/* Left Blinking Arrow pointing RIGHT toward the seal */}
         {stage === "idle" && (
-          <motion.div
-            aria-hidden="true"
+          <motion.button
+            type="button"
+            onClick={handleOpen}
+            aria-label={envelope.sealAriaLabel}
             animate={
               prefersReduced
-                ? { opacity: 0.55 }
-                : { opacity: [0.38, 0.85, 0.38], scale: [0.94, 1.15, 0.94] }
+                ? { opacity: 0.9 }
+                : { opacity: [0.12, 1, 0.12], x: [-5, 4, -5] }
             }
             transition={
               prefersReduced
                 ? { duration: 0 }
-                : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
+                : { duration: 1.25, repeat: Infinity, ease: "easeInOut" }
             }
-            className="pointer-events-none absolute -inset-6 rounded-full"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(242,162,12,0.6) 0%, rgba(201,162,75,0.3) 45%, transparent 72%)",
-            }}
-          />
+            className="relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-1.5 rounded-full"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(242,162,12,0.5) 0%, transparent 72%)",
+              }}
+            />
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 28 28"
+              className="relative z-10 h-8 w-8 text-gold-light drop-shadow-[0_0_12px_rgba(242,162,12,0.95)]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M9 6 L17 14 L9 22" />
+              <path d="M15.5 8.5 L21 14 L15.5 19.5" opacity="0.72" />
+            </svg>
+          </motion.button>
         )}
 
-        <GoldSparks active={stage === "cracking"} />
+        {/* Center Wax Seal */}
+        <div className="relative flex items-center justify-center">
+          {stage === "idle" && (
+            <motion.div
+              aria-hidden="true"
+              animate={
+                prefersReduced
+                  ? { opacity: 0.55 }
+                  : { opacity: [0.38, 0.85, 0.38], scale: [0.94, 1.15, 0.94] }
+              }
+              transition={
+                prefersReduced
+                  ? { duration: 0 }
+                  : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
+              }
+              className="pointer-events-none absolute -inset-6 rounded-full"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(242,162,12,0.6) 0%, rgba(201,162,75,0.3) 45%, transparent 72%)",
+              }}
+            />
+          )}
 
-        {stage === "idle" ? (
-          <WaxSeal
-            size={108}
-            monogram="A & S"
-            interactive
+          <GoldSparks active={stage === "cracking"} />
+
+          {stage === "idle" ? (
+            <WaxSeal
+              size={108}
+              monogram="A & S"
+              interactive
+              onClick={handleOpen}
+              ariaLabel={envelope.sealAriaLabel}
+              className="relative z-10"
+            />
+          ) : stage === "cracking" ? (
+            <CrackedWaxSealHalves size={108} />
+          ) : null}
+        </div>
+
+        {/* Right Blinking Arrow pointing LEFT toward the seal */}
+        {stage === "idle" && (
+          <motion.button
+            type="button"
             onClick={handleOpen}
-            ariaLabel={envelope.sealAriaLabel}
-            className="relative z-10"
-          />
-        ) : stage === "cracking" ? (
-          <CrackedWaxSealHalves size={108} />
-        ) : null}
+            aria-label={envelope.sealAriaLabel}
+            animate={
+              prefersReduced
+                ? { opacity: 0.9 }
+                : { opacity: [0.12, 1, 0.12], x: [5, -4, 5] }
+            }
+            transition={
+              prefersReduced
+                ? { duration: 0 }
+                : { duration: 1.25, repeat: Infinity, ease: "easeInOut" }
+            }
+            className="relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-1.5 rounded-full"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(242,162,12,0.5) 0%, transparent 72%)",
+              }}
+            />
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 28 28"
+              className="relative z-10 h-8 w-8 text-gold-light drop-shadow-[0_0_12px_rgba(242,162,12,0.95)]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M19 6 L11 14 L19 22" />
+              <path d="M12.5 8.5 L7 14 L12.5 19.5" opacity="0.72" />
+            </svg>
+          </motion.button>
+        )}
       </div>
 
       {/* Glowing "Fi Duniya Wa Fil Akhirah" Quote on the Envelope */}
@@ -317,7 +404,7 @@ export function EnvelopeOpener({ onStartMusic, onOpened }) {
             : { opacity: 1, y: 0 }
         }
         transition={{ duration: 0.7, ease: "easeOut" }}
-        className="pointer-events-none absolute inset-x-0 bottom-[19dvh] z-25 flex flex-col items-center px-6 text-center"
+        className="pointer-events-none absolute inset-x-0 bottom-[14dvh] z-25 flex flex-col items-center px-6 text-center"
       >
         {/* Soft breathing golden glow aura */}
         <motion.div
@@ -355,62 +442,6 @@ export function EnvelopeOpener({ onStartMusic, onOpened }) {
         >
           {envelope.duaTranslation}
         </p>
-      </motion.div>
-
-      {/* Bottom Glowing Up-Arrow Indicator (points up to open the card) */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={
-          stage !== "idle"
-            ? { opacity: 0, y: 12 }
-            : { opacity: 1, y: 0 }
-        }
-        transition={{ duration: 0.35 }}
-        className="absolute inset-x-0 bottom-[6dvh] z-25 flex flex-col items-center justify-center"
-      >
-        <motion.button
-          type="button"
-          onClick={handleOpen}
-          aria-label={envelope.sealAriaLabel}
-          animate={
-            prefersReduced
-              ? { opacity: 0.9 }
-              : {
-                  opacity: [0.35, 1, 0.35],
-                  y: [4, -5, 4],
-                  scale: [0.95, 1.08, 0.95],
-                }
-          }
-          transition={
-            prefersReduced
-              ? { duration: 0 }
-              : { duration: 1.9, repeat: Infinity, ease: "easeInOut" }
-          }
-          className="relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-        >
-          {/* Warm golden on/off glow behind the arrow */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-2 rounded-full"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(242,162,12,0.55) 0%, rgba(201,162,75,0.2) 50%, transparent 72%)",
-            }}
-          />
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 28 28"
-            className="relative z-10 h-8 w-8 text-gold-light drop-shadow-[0_0_12px_rgba(242,162,12,0.9)]"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M6 19 L14 11 L22 19" />
-            <path d="M8.5 12.5 L14 7 L19.5 12.5" opacity="0.72" />
-          </svg>
-        </motion.button>
       </motion.div>
     </motion.div>
   );
