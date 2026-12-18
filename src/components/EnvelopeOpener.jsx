@@ -246,18 +246,22 @@ export function EnvelopeOpener({ onStartMusic, onOpened }) {
             {envelope.eyebrow}
           </p>
           <h1
-            className="relative z-10 mt-2 font-script text-[2.85rem] leading-tight text-gold-light sm:text-6xl"
+            className="relative z-10 mt-2 font-script text-[2.95rem] leading-tight text-gold-light sm:text-6xl"
             style={{
               textShadow:
                 "0 0 24px rgba(242, 162, 12, 0.75), 0 0 9px rgba(255, 244, 210, 0.6)",
             }}
           >
-            {envelope.coupleLine}
+            <span className="font-heading text-[1.02em] font-bold tracking-tight">
+              A
+            </span>
+            {envelope.coupleLine.slice(1)}
           </h1>
           <p
-            className="relative z-10 mt-1.5 font-heading text-xs font-semibold tracking-[0.26em] text-ivory/95 uppercase sm:text-sm"
+            className="relative z-10 mt-2.5 font-heading text-base font-bold tracking-[0.26em] text-ivory uppercase lining-nums sm:text-xl"
             style={{
-              textShadow: "0 0 14px rgba(201, 162, 75, 0.55)",
+              textShadow:
+                "0 0 18px rgba(242, 162, 12, 0.75), 0 0 6px rgba(255, 244, 210, 0.55)",
             }}
           >
             {weddingConfig.meta.weddingWeekendLabel}
